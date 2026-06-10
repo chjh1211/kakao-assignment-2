@@ -1,0 +1,266 @@
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 56px 20px;
+}
+
+.todo-panel {
+  width: min(100%, 640px);
+  padding: 32px;
+  border: 1px solid #ececf3;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(32, 33, 36, 0.08);
+}
+
+.app-header {
+  margin-bottom: 24px;
+}
+
+.app-label {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #672be0;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.date-navigation {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid #ececf3;
+  border-radius: 8px;
+  background: #fbfbfd;
+}
+
+.selected-date {
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #202124;
+}
+
+.date-button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #672be0;
+  background: #f0eef8;
+}
+
+.date-button:hover {
+  color: #ffffff;
+  background: #672be0;
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.todo-input,
+.edit-input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #d9d9e3;
+  border-radius: 8px;
+  color: #202124;
+  background: #ffffff;
+  outline: none;
+}
+
+.todo-input:focus,
+.edit-input:focus {
+  border-color: #672be0;
+  box-shadow: 0 0 0 3px rgba(103, 43, 224, 0.14);
+}
+
+.primary-button,
+.todo-button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.primary-button {
+  padding: 0 20px;
+  color: #ffffff;
+  background: #672be0;
+}
+
+.primary-button:hover {
+  background: #5521bc;
+}
+
+.message {
+  min-height: 22px;
+  margin: 12px 0 16px;
+  font-size: 14px;
+  color: #d93025;
+}
+
+.filter-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #f0eef8;
+}
+
+.filter-button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #5f5b6b;
+  background: transparent;
+}
+
+.filter-button:hover {
+  color: #672be0;
+  background: #ffffff;
+}
+
+.filter-button.active {
+  color: #ffffff;
+  background: #672be0;
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #ececf3;
+  border-radius: 8px;
+  background: #fbfbfd;
+}
+
+.todo-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.todo-item.completed .todo-text {
+  color: #777582;
+  text-decoration: line-through;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-button {
+  padding: 0 12px;
+  color: #3a3544;
+  background: #eeeef6;
+}
+
+.todo-button:hover {
+  background: #e3e0f0;
+}
+
+.todo-button.complete-button {
+  color: #ffffff;
+  background: #672be0;
+}
+
+.todo-button.delete-button {
+  color: #ffffff;
+  background: #d93025;
+}
+
+.edit-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 28px 16px;
+  border: 1px dashed #d9d9e3;
+  border-radius: 8px;
+  text-align: center;
+  line-height: 1.5;
+  color: #777582;
+  background: #fbfbfd;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .app {
+    padding: 24px 14px;
+  }
+
+  .todo-panel {
+    padding: 24px 18px;
+  }
+
+  .todo-form,
+  .date-navigation,
+  .todo-item,
+  .edit-form {
+    grid-template-columns: 1fr;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .filter-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .edit-form .todo-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
